@@ -10,7 +10,11 @@
 
 **何时防不住**：矿工表现长期静态、排名几乎不变时，过期权重依然准确，抄权重仍划算。官方文档明确这个 caveat，需要靠任务持续变化或 Liquid Alpha 等机制补。
 
+**主网实测（2026-12-20）**：`btcli query commit-reveal-enabled --netuid 64 --network finney` 返回 **False**——SN64 当前未开启 commit-reveal。这说明该机制是子网级开关、不是全网强制：没开的子网权重提交后立即可见，抄权重风险要靠验证者自律与 Yuma 截断兜底；本地教学链（Day11）则开启了 commit-reveal，我的权重提交后长时间读回为空，正是时间锁在起作用。对照查询 SN1 与 SN13 均返回 **True**（已开启），SN64 为 False。同一机制在不同子网一开一关，对比很直观：选子网时 commit-reveal 是否开启，直接决定权重可见性和抄权重空间。
 
+![Day05 SN64 commit-reveal 查询](screenshots/day05-sn64-commit-reveal.png)
+
+*图：SN64 commit-reveal-enabled 返回 False。*
 
 **我的收获**：共识机制防的不是“打错分”，而是“串通打分”和“抄作业”；但机制都有边界，边界本身值得写进笔记。
 
